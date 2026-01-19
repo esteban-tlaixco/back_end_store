@@ -65,13 +65,13 @@ namespace store_net.Business
                 });
 
                 if (responsearticulo > 0) { 
-                    Articulo articulo = articuloDao.findById(request.codigo).FirstOrDefault();
+                    Articulo articulo = articuloDao.findByCodigo(request.codigo).FirstOrDefault();
                     if (articulo != null) {
                         try
                         {
                             return articuloDao.save_articulo_tienda(articulo.codigo, request.id_tienda);
                         }
-                        catch (System.Exception)
+                        catch (System.Exception ex)
                         {
 
                             return 0;
@@ -82,7 +82,7 @@ namespace store_net.Business
                 return 0;
 
             }
-            catch (System.Exception)
+            catch (System.Exception e)
             {
 
                 return 0;

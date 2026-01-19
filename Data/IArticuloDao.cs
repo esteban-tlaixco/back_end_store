@@ -20,6 +20,8 @@ namespace store_net.Data
 
         public int delete_articulo_tienda(string codigo);
 
+        public List<Articulo> findByCodigo(string codigo);
+
         public List<ArticuloVentaDto> articulosVenta(int id);
     }
 }

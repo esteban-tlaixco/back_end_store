@@ -39,6 +39,7 @@ namespace store_net.Business
 
         public int update(Cliente request)
         {
+            request.contrasenia = BCrypt.Net.BCrypt.HashPassword(request.contrasenia);
             return clienteDao.update(request);
         }
     }

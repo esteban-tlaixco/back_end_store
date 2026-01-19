@@ -58,7 +58,7 @@ namespace store_net.Data
                     FROM [dbo].[Articulo] art
                     inner join Articulo_Tienda arti on art.codigo = arti.codigo_articulo
                     inner join Tienda t on t.id = arti.id_tienda
-                    Where codigo = @codigo";
+                    Where art.codigo = @codigo";
                     command.Parameters.AddWithValue("@codigo", codigo);
 
                     using (SqlDataReader reader = command.ExecuteReader()) {
@@ -71,6 +71,43 @@ namespace store_net.Data
                                 imagen = reader.GetString(3),
                                 stock = reader.GetDouble(4),
                                 id_tienda = reader.GetInt32(5),
+                            });
+                        }
+                        return articulos;
+                    }
+                }
+            }
+        }
+
+        public List<Articulo> findByCodigo(string codigo)
+        {
+            List<Articulo> articulos = new List<Articulo>();
+            using (SqlConnection connection = new SqlConnection(cadena_conexion))
+            {
+                connection.Open();
+                using (SqlCommand command = new SqlCommand())
+                {
+                    command.Connection = connection;
+                    command.CommandText = @"SELECT TOP (1000) [codigo]
+                          ,[descripcion]
+                          ,[precio]
+                          ,[imagen]
+                          ,[stock]
+                      FROM [dbo].[Articulo]
+                    Where codigo = @codigo";
+                    command.Parameters.AddWithValue("@codigo", codigo);
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            articulos.Add(new Articulo()
+                            {
+                                codigo = reader.GetString(0),
+                                descripcion = reader.GetString(1),
+                                precio = reader.GetDecimal(2),
+                                imagen = reader.GetString(3),
+                                stock = reader.GetDouble(4),
                             });
                         }
                         return articulos;

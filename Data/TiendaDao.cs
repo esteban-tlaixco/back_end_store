@@ -51,8 +51,8 @@ namespace store_net.Data
             {
                 connection.Open();
                 using (SqlCommand command = new SqlCommand(@"SELECT [id]
-                  ,[sucursal]
-                  ,[direccion]
+                  ,ISNULL([sucursal], '')
+                  ,ISNULL([direccion], '')
                   FROM [store_net].[dbo].[Tienda] Where id = @id", connection))
                 {
                     command.Parameters.AddWithValue("@id", id);
